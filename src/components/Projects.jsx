@@ -16,20 +16,20 @@ const projects = [
     image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=1200",
     description:
       "Complete shopping platform with authentication, cart and Stripe payment integration.",
-    tech: ["React", "Node", "MongoDB"],
+    tech: ["React", "Laravel", "MySQL", "Bootstrap"],
     github: "#",
     demo: "#",
   },
-  {
-    title: "Task Management",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200",
-    description:
-      "Collaborative task management dashboard with drag & drop functionality.",
-    tech: ["Next.js", "Firebase", "Tailwind"],
-    github: "#",
-    demo: "#",
-  },
+  // {
+  //   title: "Task Management",
+  //   image:
+  //     "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200",
+  //   description:
+  //     "Collaborative task management dashboard with drag & drop functionality.",
+  //   tech: ["Next.js", "Firebase", "Tailwind"],
+  //   github: "#",
+  //   demo: "#",
+  // },
 ];
 export default function Projects() {
   return (

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   FaEnvelope,
   FaGithub,
@@ -8,6 +10,73 @@ import {
 } from "react-icons/fa";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    website: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [response, setResponse] = useState({
+    success: false,
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setResponse({ success: false, message: "" });
+
+    try {
+      // const res = await fetch("http://localhost:8787/api/contact", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+
+      setResponse({
+        success: true,
+        message: data.message,
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
+    } catch (error) {
+      setResponse({
+        success: false,
+        message: error.message || "Unable to send message. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -59,7 +128,7 @@ export default function Contact() {
 
                 <div>
                   <p className="text-sm text-gray-400">Email</p>
-                  <p className="text-white">yourmail@gmail.com</p>
+                  <p className="text-white">Contact through the form</p>
                 </div>
               </div>
 
@@ -91,6 +160,7 @@ export default function Contact() {
             <div className="mt-10 flex gap-5">
               <a
                 href="#"
+                aria-label="GitHub"
                 className="rounded-full bg-white/5 p-4 transition hover:bg-cyan-500 hover:scale-110"
               >
                 <FaGithub size={22} />
@@ -98,6 +168,7 @@ export default function Contact() {
 
               <a
                 href="#"
+                aria-label="LinkedIn"
                 className="rounded-full bg-white/5 p-4 transition hover:bg-cyan-500 hover:scale-110"
               >
                 <FaLinkedin size={22} />
@@ -108,13 +179,31 @@ export default function Contact() {
           {/* Right Side */}
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot field for spam protection */}
+              <div aria-hidden="true" className="absolute -left-[9999px]">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div>
                 <label className="mb-2 block text-gray-300">Full Name</label>
 
                 <input
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="John Doe"
+                  maxLength={100}
+                  required
                   className="w-full rounded-xl border border-white/10 bg-[#0F172A] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
                 />
               </div>
@@ -124,7 +213,12 @@ export default function Contact() {
 
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="john@gmail.com"
+                  maxLength={254}
+                  required
                   className="w-full rounded-xl border border-white/10 bg-[#0F172A] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
                 />
               </div>
@@ -134,7 +228,12 @@ export default function Contact() {
 
                 <input
                   type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
                   placeholder="Project Discussion"
+                  maxLength={150}
+                  required
                   className="w-full rounded-xl border border-white/10 bg-[#0F172A] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
                 />
               </div>
@@ -143,15 +242,38 @@ export default function Contact() {
                 <label className="mb-2 block text-gray-300">Message</label>
 
                 <textarea
-                  rows="6"
+                  rows={6}
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
                   placeholder="Write your message..."
+                  maxLength={5000}
+                  required
                   className="w-full resize-none rounded-xl border border-white/10 bg-[#0F172A] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
                 />
               </div>
 
-              <button className="flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 font-semibold text-white transition hover:scale-105">
+              {/* Response Message */}
+
+              {response.message && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`text-sm ${
+                    response.success ? "text-green-400" : "text-red-400"
+                  }`}
+                >
+                  {response.message}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 font-semibold text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+              >
                 <FaPaperPlane />
-                Send Message
+                {loading ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>

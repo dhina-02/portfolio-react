@@ -6,6 +6,7 @@ import {
   FaGithub,
   FaAws,
   FaGitAlt,
+  FaLaravel,
 } from "react-icons/fa";
 
 import {
@@ -16,9 +17,7 @@ import {
   SiMongodb,
   SiExpress,
   SiNodedotjs,
-  SiFirebase,
   SiMysql,
-  SiVercel,
 } from "react-icons/si";
 
 const skills = [
@@ -47,11 +46,11 @@ const skills = [
     icon: <FaReact />,
     color: "text-cyan-400",
   },
-  {
-    name: "Next.js",
-    icon: <SiNextdotjs />,
-    color: "text-white",
-  },
+  // {
+  //   name: "Next.js",
+  //   icon: <SiNextdotjs />,
+  //   color: "text-white",
+  // },
   {
     name: "Node.js",
     icon: <SiNodedotjs />,
@@ -66,6 +65,11 @@ const skills = [
     name: "MongoDB",
     icon: <SiMongodb />,
     color: "text-green-400",
+  },
+  {
+    name: "Laravel",
+    icon: <FaLaravel />,
+    color: "text-red-500",
   },
   {
     name: "MySQL",
@@ -93,19 +97,9 @@ const skills = [
     color: "text-white",
   },
   {
-    name: "Firebase",
-    icon: <SiFirebase />,
-    color: "text-yellow-500",
-  },
-  {
     name: "AWS",
     icon: <FaAws />,
     color: "text-orange-400",
-  },
-  {
-    name: "Vercel",
-    icon: <SiVercel />,
-    color: "text-white",
   },
 ];
 

@@ -1,0 +1,6 @@
+npm i wrangler  
+
+New-Item wrangler.toml
+npm run preview:worker
+
+npm run deploy:worker
